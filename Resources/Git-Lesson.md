@@ -1,8 +1,10 @@
 # Git Lesson
 
-This is a lesson about the source control management software 'git', and the remote storage service 'github'. We will also learn about suggested practices for this project specifically.
+**Git** is a SCM (source code management) or SVC (source version control) software that allows one or many developers to work together on projects.
 
-## Prep
+**GitHub** is an online file storage system and set of tools for managing git repositories.
+
+## Install
 - [install git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 - [install git lfs](https://git-lfs.com/)
 
