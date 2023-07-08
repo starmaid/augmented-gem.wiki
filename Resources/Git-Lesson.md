@@ -14,7 +14,18 @@
 - what if we modify the same file.
 - its effort to host your own git remote: so github was created
 
+## Landmarks
+
+- the .git directory
+- README files (and markdown in general)
+- .gitignore files
+
 ## Use
+
+### Getting set up
+
+### Feature Addition Workflow
+
 - main branch is protected.
 - you go to the issues tab. you pick an issue. 
 - this issue is a feature request. you say you are working on it. and 

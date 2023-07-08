@@ -9,7 +9,8 @@ The [Ink Unity Integration](https://assetstore.unity.com/packages/tools/integrat
 ## Install
 
 For unity developers, we will need:
-- [Ink Unity Integration (plugin page)](https://assetstore.unity.com/packages/tools/integration/ink-unity-integration-60055)
+- ~~[Ink Unity Integration (plugin page)](https://assetstore.unity.com/packages/tools/integration/ink-unity-integration-60055)~~
+- Apparently the one on the unity page is old as fuck, so [download it from github](https://github.com/inkle/ink-unity-integration/releases)
 - [Inky for editing and compiling Ink files](https://github.com/inkle/inky/releases)
 
 
