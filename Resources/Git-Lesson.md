@@ -24,54 +24,110 @@
 
 ### Getting set up
 
-### Feature Addition Workflow
-
 - main branch is protected.
-- you go to the issues tab. you pick an issue. 
-- this issue is a feature request. you say you are working on it. and 
-- pull the latest version of the main branch
-- create a branch locally for that feature/63-feature-name
-- make changes
-- add only the files you want to modify
-- commit the changes periodically. ideally you commit when you either reach a good stopping point, finish forthe day, or finish the feature.
-- push your local changes up. ideally you do this at the end of your coding session, or if you need to showsomeone else your code.
-merging back in
-- when you have completed a feature and have teated it to satisfaction, it needs to be merged into main
-- in the web UI, create a merge request. 
-- it is likely the main branch will have changes you do not have in your branch. you will have to merge thesechanges into YOUR branch.
-- then, you can merge the now clean changes into the main protected branch.
-- assign a reviewer. this person will look over the changes and say its ok. usually takes under a minute andis good to get other eyes on the changes
-- merge into main
-- if there are conflicts, you will have to resolve them. if the web UI doesnt support it, you can always usevsc to manage locally
-- if the merge is really complex, we can have a merge party: a sudden, impromptu meeting where anyone who isavailible comes to backseat merge
-- finish the merge. remember to pull main afterward so you get a copy locally.
+- you only really have to clone it once
+- but nothing is stopping you from having multiple ones
 
 ```
 // get the repo onto your system the first time
 git clone <url> 
 
-// pull changes from remote
-git pull
-
 // list all branches
 git branch -la
 
-// make a new branch and track it on remote
-git status
-git checkout -b <newbranch>
-git push --set-upstream origin <newbranch>
-
 // checkout a remote branch locally
-git checkout -b localbranchname --track origin/remotebranchname
+git checkout -b <remotebranchname> --track origin/<remotebranchname>
+```
 
-// reset
-git reset --hard HEAD
-git fetch origin
-git reset --hard origin/<branch>
+### Feature Addition Workflow
 
-// revert a single file to the current commit
-git restore [path]
+- you go to the issues tab. you pick an issue. 
+- this issue is a feature request. Assign yourself and add the in-progress marker.
 
+
+- pull the latest version of the main branch
+
+    ```
+    // pull changes from remote
+    git pull
+    ```
+
+- create a branch locally for that feature.
+
+    For our project, I will suggest that we follow the pattern: 
+    
+    `feature/<issue number>-<dash-separated description>`
+    
+    for example, `feature/14-create-water-level`
+
+    If things break later, we can do
+
+    `bugfix/<issue number>-<dash-separated description>`
+
+    for example, `bugfix/23-stop-clipping-thru-walls`
+
+    ```
+    // make a new branch and track it on remote
+    git status
+    git checkout -b <newbranch>
+    git push --set-upstream origin <newbranch>
+    ```
+
+- make changes in your software of choice
+- add only the files you want to modify
+
+    ```
+    // show which files have been modified
+    git status
+
+    // show what you changed about a file
+    git diff <filepath>
+
+    // add a file to your commit
+    git add <filepath>
+    ```
+
+- If you accidentally changed a file you didnt want to change (or changed it for testing purposes), revert them.
+
+    ```
+    // revert a single file to the current commit
+    git restore <path>
+    ```
+
+
+- commit the changes.
+
+    ```
+    // commit
+    git commit -m "write a message about the commit here"
+    ```
+
+    You should be committing periodically. ideally you commit when you either reach a good intermediate point, finish for the day, or finish the feature. Remember, committing gives you a full save state you can return to later.
+
+- push your local changes up to the remote. ideally you do this at the end of your coding session, or if you need to showsomeone else your code.
+
+    ```
+    // push to remote
+    git push
+    ```
+
+### Merging Back In
+
+- when you have completed a feature and have tested it to satisfaction, it needs to be merged into main.
+- in the web UI, create a pull request.
+    - go to your branch
+    - there will be a banner prompting you. if not, navigate to the branch page and click on it.
+    ![Alt text](Git-Lesson/image.png)
+    
+- it is likely the main branch will have changes you do not have in your branch. you will have to merge these changes into YOUR branch.
+- then, you can merge the now clean changes into the main protected branch.
+- assign a reviewer. this person will look over the changes and say its ok. usually takes under a minute andis good to get other eyes on the changes
+- merge into main.
+- if there are conflicts, you will have to resolve them. if the web UI doesnt support it, you can always usevsc to manage locally
+- if the merge is really complex, we can have a merge party: a sudden, impromptu meeting where anyone who isavailible comes to backseat merge
+- finish the merge. remember to pull main afterward so you get a copy locally.
+
+```
 //merge
 git fetch origin
 git checkout 'destination_branch'
@@ -79,7 +135,12 @@ git merge --no-ff 'incoming_branch'
 
 // if u wanna go back
 git merge --abort
+```
 
+### Other Cases
+
+
+```
 // delete a branch
 // move off the branch first
 git checkout branchyouwanttokeep
