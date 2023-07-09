@@ -4,6 +4,8 @@
 
 **GitHub** is an online file storage system and set of tools for managing git repositories.
 
+This lesson will focus primarily on the command line interface. Git ships with a GUI, there are third-party GUI solutions, and most IDEs will have an integration. Instead of covering one of those, if you learn the CLI you will automatically know how to use those other options. Also, you look cooler.
+
 ## Install
 - [install git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 - [install git lfs](https://git-lfs.com/)
@@ -42,13 +44,18 @@ git checkout -b <remotebranchname> --track origin/<remotebranchname>
 ### Feature Addition Workflow
 
 - you go to the issues tab. you pick an issue. 
-- this issue is a feature request. Assign yourself and add the in-progress marker.
+- this issue is a feature request. Assign yourself to the issue. This is basically like 'claiming' the issue.
 
-
-- pull the latest version of the main branch
+- switch to the branch you want branch off from. This should usually be main.
 
     ```
-    // pull changes from remote
+    git checkout main
+    ```
+
+- pull the latest version of the remote
+
+    ```
+    // integrate remote changes on the branch you are in into your current branch
     git pull
     ```
 
@@ -117,7 +124,7 @@ git checkout -b <remotebranchname> --track origin/<remotebranchname>
 - in the web UI, create a pull request.
     - go to your branch
     - there will be a banner prompting you. if not, navigate to the branch page and click on it.
-    ![Alt text](Git-Lesson/image.png)
+    ![Alt text](./Git-Lesson/image.png)
     
 - it is likely the main branch will have changes you do not have in your branch. you will have to merge these changes into YOUR branch.
 - then, you can merge the now clean changes into the main protected branch.
@@ -145,6 +152,9 @@ git merge --abort
 // move off the branch first
 git checkout branchyouwanttokeep
 git branch --delete badbranch
+
+// fetch remote data but don't merge into your branch
+git fetch
 ```
 
 ## Pipelines
