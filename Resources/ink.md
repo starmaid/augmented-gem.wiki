@@ -46,7 +46,7 @@ Remember, this should include game-like variables. Story options could be health
 
 In the `locations` folder, we can have a file for each 'area' in the game. This allows us to place environment interactables as each Story Knot. 
 
-In the `plot` folder, we can have certain story beats separated for ease of editing and tracking. The flow numerically should be roughly linear in time, with of course different options and branching plot jumping around. We might find it useful to create folders for un-reconcillable plot differences after large inflection points.
+In the `plot` folder, we can have certain story beats separated for ease of editing and tracking. The flow numerically should be roughly linear in time, with of course different options and branching plot jumping around. We might find it useful to create folders for un-reconcillable plot differences after large inflection points?
 
 ```
 ...
@@ -62,6 +62,8 @@ In the `plot` folder, we can have certain story beats separated for ease of edit
     └───4_StayedGood
             4_GoodEnding.ink
 ```
+
+But I don't know yet. That's just an idea.
 
 ### Story Flow
 
@@ -81,7 +83,7 @@ Using Stitches (using just `=`) is still open for the writers. Unity can access 
 Because all Knots are top-level (accessible anywhere) we need a way to limit what knots the game knows to load when considering an area. To accomplish this, all Knots should be named using this pattern:
 
 ```
-{FileName}_{KnotName}
+=== {FileName}_{KnotName} ===
 ```
 
 Files and Knots should use TitleCase, and a single underscore is the separator. This allows writers to use shorter names within a file, because they don't have to worry about global collisions.
