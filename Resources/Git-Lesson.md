@@ -148,6 +148,11 @@ git merge --abort
 
 
 ```
+// clean all your files (restore changed ones, delete untracked)
+git clean -f
+git restore .
+
+
 // delete a branch
 // move off the branch first
 git checkout branchyouwanttokeep
@@ -167,3 +172,16 @@ git fetch
 - my computer will do this automatically every night.
 - if you are working on an asset specifically, you can copy it. just make sure its in the same place with thesame name.
 - google drive will be considered the master location. changes on the unity project will be overwritten
+
+
+## Tags and Releases
+
+When we are ready to do a release version, we can do a tag. Tags follow [Semantic Versioning](https://semver.org/)
+
+```
+git tag -a v0.0.3 -m "short message."
+
+git push origin v0.0.3
+```
+
+This will cause workflows to run and a release to be built.
