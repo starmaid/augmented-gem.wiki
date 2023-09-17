@@ -27,7 +27,7 @@ Follow the instructions on the Git-Lesson page for how to pull -> branch -> comm
 
 ## Formatting
 
-The **narration** is in 2nd-person present tense. The reader is the gem, "you". The narrative tone should be silly for the most part, but serious in necessary moments.
+The **narration** is in 2nd-person present tense. The reader is the gem, "you". The narrative tone should be silly for the most part, but serious in necessary moments. Narration should always use the `#portrait:none` tag.
 
 ### Pronouns
 - The Gem (it/its)
@@ -45,6 +45,8 @@ The **narration** is in 2nd-person present tense. The reader is the gem, "you". 
 
 - `(Thought is conveyed in parentheses.)` Note that we only write in the Gem’s perspective, these should be in first person addressing the gem
 
+- Emphasis can be done with *italics*. Format like html, with `<i>words</i>` For some reason, the `<b>bold</b>` tag doesn't work in our font.
+
 - use backslash `\` to 'escape' special symbols (e.g. *, [], () etc), so they are recognized as punctuations instead of coding syntax. For example:
 
     `Whats going on? \(I'm not sure\)`
@@ -55,7 +57,7 @@ The **narration** is in 2nd-person present tense. The reader is the gem, "you". 
 
 - Check out `{stopping}` and `{cycle}` in the full ink documentation for different ways of handling multiple options on a knot.
 
-- Ellipses should be three separate periods, with no spaces between them. The Unicode Elipsis character `U+2026` should be avoided. Example: `...`
+- Ellipses should be three separate periods, with no spaces between them. The Unicode Ellipsis character `U+2026` should be avoided. Example: `...`
 
 
 ### Tags
